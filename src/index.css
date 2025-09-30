@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+/* Slim, always-visible sidebar scrollbar */
+.scrollbar-sidebar {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #94a3b8 transparent; /* thumb track */
+}
+.dark .scrollbar-sidebar {
+  scrollbar-color: #334155 transparent;
+}
+.scrollbar-sidebar::-webkit-scrollbar {
+  width: 8px; /* Chrome/Safari/Edge */
+}
+.scrollbar-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-sidebar::-webkit-scrollbar-thumb {
+  background-color: #94a3b8; /* slate-400 */
+  border-radius: 9999px;
+}
+.dark .scrollbar-sidebar::-webkit-scrollbar-thumb {
+  background-color: #334155; /* slate-700 */
+}
+
+/* Chat window: hidden until hover, then show thin scrollbar */
+.scrollbar-chat {
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-chat:hover {
+  scrollbar-width: thin; /* Firefox on hover */
+  scrollbar-color: #94a3b8 transparent;
+}
+.dark .scrollbar-chat:hover {
+  scrollbar-color: #334155 transparent;
+}
+.scrollbar-chat::-webkit-scrollbar {
+  width: 0px; /* hide by default */
+  height: 0px;
+}
+.scrollbar-chat:hover::-webkit-scrollbar {
+  width: 8px; /* show on hover */
+  height: 8px;
+}
+.scrollbar-chat::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-chat::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 9999px;
+}
+.dark .scrollbar-chat::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
